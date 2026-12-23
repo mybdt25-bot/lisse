@@ -1,0 +1,298 @@
+{
+  "entities": {
+    "WaitlistEntry": {
+      "title": "WaitlistEntry",
+      "description": "Email signup for upcoming Rhode Peptide Lip Tint drops and lip sets.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 180,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+          "description": "Subscriber email address."
+        },
+        "shade": {
+          "type": "string",
+          "enum": ["Ribbon", "Toast", "Raspberry Jelly", "Salty Tan"],
+          "maxLength": 32,
+          "description": "Preferred Peptide Lip Tint shade."
+        },
+        "interest": {
+          "type": "string",
+          "enum": ["tint", "set", "limited_drop"],
+          "maxLength": 24,
+          "description": "Product release interest."
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the signed-in owner."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": ["email", "shade", "interest", "ownerId", "createdAt", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user preference document stored under the user's UID.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID matching the path userId."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100,
+          "description": "User display name."
+        },
+        "preferredShade": {
+          "type": "string",
+          "enum": ["Ribbon", "Toast", "Raspberry Jelly", "Salty Tan"],
+          "maxLength": 32,
+          "description": "Last selected tint shade."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": ["ownerId", "displayName", "preferredShade", "updatedAt"]
+    },
+    "LayeredDesign": {
+      "title": "LayeredDesign",
+      "description": "User-saved editable layered SVG campaign graphic configuration.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID matching the path userId."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Design title."
+        },
+        "shade": {
+          "type": "string",
+          "enum": ["Ribbon", "Toast", "Raspberry Jelly", "Salty Tan"],
+          "maxLength": 32,
+          "description": "Selected shade preset."
+        },
+        "headline": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Primary SVG headline copy."
+        },
+        "subline": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100,
+          "description": "Secondary SVG subline copy."
+        },
+        "tagText": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40,
+          "description": "Small caption text inside the SVG."
+        },
+        "accentColor": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 7,
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "Primary tube/accent hex color."
+        },
+        "backgroundColor": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 7,
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "Canvas background hex color."
+        },
+        "textColor": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 7,
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "Typography hex color."
+        },
+        "layerOrder": {
+          "type": "array",
+          "description": "Ordered list of the 4 editable SVG layer IDs (background, glow, tube, copy)."
+        },
+        "showBackground": {
+          "type": "boolean",
+          "description": "Visibility toggle for background layer."
+        },
+        "showGlow": {
+          "type": "boolean",
+          "description": "Visibility toggle for ambient glow layer."
+        },
+        "showTube": {
+          "type": "boolean",
+          "description": "Visibility toggle for lip tint tube layer."
+        },
+        "showCopy": {
+          "type": "boolean",
+          "description": "Visibility toggle for typography layer."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "shade",
+        "headline",
+        "subline",
+        "tagText",
+        "accentColor",
+        "backgroundColor",
+        "textColor",
+        "layerOrder",
+        "showBackground",
+        "showGlow",
+        "showTube",
+        "showCopy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ProductReview": {
+      "title": "ProductReview",
+      "description": "Public customer product review without PII fields.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the review author."
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Public display name for the reviewer."
+        },
+        "shade": {
+          "type": "string",
+          "enum": ["Ribbon", "Toast", "Raspberry Jelly", "Salty Tan"],
+          "maxLength": 32,
+          "description": "Reviewed lip tint shade."
+        },
+        "productType": {
+          "type": "string",
+          "enum": ["single_tint", "tint_set", "lip_treatment"],
+          "maxLength": 24,
+          "description": "Reviewed product format."
+        },
+        "rating": {
+          "type": "integer",
+          "description": "Star rating from 1 to 5."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Short review headline."
+        },
+        "comment": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 600,
+          "description": "Review body copy."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "authorName",
+        "shade",
+        "productType",
+        "rating",
+        "title",
+        "comment",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Marker document granting admin read/management permissions.",
+      "type": "object",
+      "properties": {
+        "grantedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when admin access was granted."
+        }
+      },
+      "required": ["grantedAt"]
+    }
+  },
+  "firestore": {
+    "/waitlist/{entryId}": {
+      "schema": { "$ref": "#/entities/WaitlistEntry" },
+      "description": "Waitlist signups keyed by authenticated user UID for verified owners; admin-only listing."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/ProductReview" },
+      "description": "Public customer reviews (zero PII) authored by verified users."
+    },
+    "/users/{userId}/profile/{docId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user preference document (docId='info')."
+    },
+    "/users/{userId}/designs/{designId}": {
+      "schema": { "$ref": "#/entities/LayeredDesign" },
+      "description": "User-saved editable layered SVG campaign designs."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Admin role marker collection (read-only from client)."
+    }
+  }
+}

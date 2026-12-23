@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rhode Peptide Lip Tint</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F8F3F5; --surface:#FFFFFF; --ink:#2B1B24; --muted:#6E5A64; --line:#E6D8DE;
+  --accent:#B3264F; --accent-ink:#FFFFFF; --soft:#F1E2E8;
+  --shade:#C4566B;
+  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --body:"DM Sans","Helvetica Neue",Arial,sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#1C1117;--surface:#27181F;--ink:#F6E9EE;--muted:#C2A9B4;--line:#432C37;--accent:#E8668C;--accent-ink:#1C1117;--soft:#321F29}
+}
+:root[data-theme="dark"]{--bg:#1C1117;--surface:#27181F;--ink:#F6E9EE;--muted:#C2A9B4;--line:#432C37;--accent:#E8668C;--accent-ink:#1C1117;--soft:#321F29}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--body)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+h1,h2,h3{font-family:var(--display);line-height:1.05;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(30px,4.6vw,52px);font-weight:800}
+h3{font-size:21px;font-weight:600;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+section{padding:88px 0}
+.lead{color:var(--muted);max-width:56ch;margin-top:16px}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);font:700 16px var(--body);padding:15px 28px;border-radius:999px;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+
+/* nav */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font:800 26px var(--display);letter-spacing:-.04em;text-decoration:none}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-size:15px;font-weight:500}
+.nav a{text-decoration:none}
+.nav ul a:hover{color:var(--accent)}
+@media(max-width:760px){.nav ul{display:none}}
+
+/* hero */
+.hero{padding:56px 0 80px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(46px,8.4vw,104px);font-weight:800}
+.hero .sub{font-size:19px;color:var(--muted);max-width:44ch;margin:22px 0 28px}
+.shade-label{font:600 15px var(--body);color:var(--muted);margin-bottom:10px}
+.shade-label b{color:var(--ink)}
+.picker{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:30px}
+.picker button{width:52px;height:52px;border-radius:50%;border:3px solid var(--bg);box-shadow:0 0 0 1.5px var(--line);background:var(--c);cursor:pointer;transition:transform .2s}
+.picker button[aria-pressed="true"]{box-shadow:0 0 0 3px var(--ink);transform:scale(1.08)}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.stage{position:relative;aspect-ratio:1/1.1;border-radius:40px;background:var(--soft);display:grid;place-items:center;overflow:hidden}
+.stage::before{content:"";position:absolute;width:70%;aspect-ratio:1;border-radius:50%;background:var(--shade);opacity:.28;filter:blur(40px);transition:background .5s}
+.tube{position:relative;width:96px;height:62%;transform:rotate(14deg);animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
+.tube .cap{height:20%;background:#F3ECEE;border-radius:14px 14px 4px 4px;box-shadow:inset -6px 0 0 rgba(0,0,0,.06)}
+.tube .body{height:80%;border-radius:4px 4px 34px 34px;background:linear-gradient(100deg,rgba(255,255,255,.45),transparent 30%),var(--shade);transition:background .5s;display:flex;align-items:center;justify-content:center;box-shadow:0 30px 50px -20px rgba(0,0,0,.35)}
+.tube .body span{writing-mode:vertical-rl;transform:rotate(180deg);font:800 20px var(--display);letter-spacing:-.03em;color:rgba(255,255,255,.92)}
+.tag{position:absolute;left:18px;bottom:18px;background:var(--surface);border-radius:999px;padding:8px 16px;font:600 14px var(--body)}
+@keyframes rise{from{opacity:0;transform:translateY(40px) rotate(14deg)}to{opacity:1;transform:translateY(0) rotate(14deg)}}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}.stage{aspect-ratio:1/.9}}
+
+/* facts strip */
+.facts{border-block:1px solid var(--line);background:var(--surface);padding:0}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.facts div{padding:26px 20px;border-left:1px solid var(--line)}
+.facts div:first-child{border-left:0;padding-left:0}
+.facts b{display:block;font:800 22px var(--display)}
+.facts span{font-size:14px;color:var(--muted)}
+@media(max-width:760px){.facts .wrap{grid-template-columns:1fr 1fr}.facts div:nth-child(3){border-left:0;padding-left:0}}
+
+/* product */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:44px}
+.spec{list-style:none;margin:0;padding:0}
+.spec li{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.spec li:first-child{border-top:1px solid var(--line)}
+.spec b{font-weight:700}
+.spec span{color:var(--muted)}
+.ingr{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ingr div{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px}
+.ingr p{color:var(--muted);font-size:15px;margin-top:6px}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.badges span{background:var(--soft);border-radius:999px;padding:8px 16px;font-weight:600;font-size:14px}
+@media(max-width:860px){.split{grid-template-columns:1fr;gap:36px}.spec li{grid-template-columns:1fr;gap:2px}}
+
+/* shades */
+.shades{background:var(--surface)}
+.shade-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.shade-card{border-radius:24px;padding:20px;color:#fff;min-height:210px;display:flex;flex-direction:column;justify-content:flex-end;background:var(--c);cursor:pointer;border:0;text-align:left;font:inherit}
+.shade-card strong{font:800 26px var(--display);letter-spacing:-.02em}
+.shade-card small{opacity:.9;font-size:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.two div{border:1.5px solid var(--line);border-radius:22px;padding:24px}
+.two p{color:var(--muted);margin-top:6px}
+@media(max-width:860px){.shade-grid{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}}
+
+/* set */
+.set{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:36px;overflow:hidden;background:var(--ink);color:var(--bg)}
+.set>div{padding:56px 48px}
+.set .l{background:var(--accent);color:var(--accent-ink)}
+.set p{margin-top:14px;max-width:44ch;opacity:.92}
+.set ul{margin:18px 0 26px;padding-left:20px}
+.set .btn{background:var(--bg);color:var(--ink)}
+@media(max-width:860px){.set{grid-template-columns:1fr}.set>div{padding:40px 28px}}
+
+/* brand */
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.timeline div{border-top:3px solid var(--accent);padding-top:16px}
+.timeline b{font:800 34px var(--display);display:block}
+.timeline p{color:var(--muted);font-size:15px;margin-top:4px}
+.quote{margin-top:44px;font:600 clamp(22px,3vw,32px)/1.25 var(--display);max-width:30ch}
+.quote+p{margin-top:12px;color:var(--muted);max-width:62ch}
+@media(max-width:760px){.timeline{grid-template-columns:1fr}}
+
+/* market */
+.market{background:var(--surface)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.stats div{background:var(--bg);border-radius:22px;padding:24px}
+.stats b{font:800 38px var(--display);letter-spacing:-.03em;display:block}
+.stats span{color:var(--muted);font-size:14px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:48px}
+.cols ul{margin:12px 0 0;padding-left:20px;color:var(--muted)}
+.cols li{margin-bottom:8px}
+.tablewrap{overflow-x:auto;margin-top:48px}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:15px}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700}
+td:first-child{font-weight:700;white-space:nowrap}
+td{color:var(--muted)}
+.note{font-size:14px;color:var(--muted);margin-top:18px;max-width:70ch}
+@media(max-width:860px){.stats{grid-template-columns:1fr 1fr}.cols{grid-template-columns:1fr}}
+
+/* where / team */
+.where{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.where div{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px}
+.where p{color:var(--muted);font-size:15px;margin-top:6px}
+.team{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:40px}
+.team div{border-left:3px solid var(--shade);padding:4px 0 4px 14px;transition:border-color .5s}
+.team b{display:block;font-size:15px}
+.team span{font-size:13.5px;color:var(--muted);line-height:1.45;display:block;margin-top:4px}
+@media(max-width:960px){.where{grid-template-columns:1fr}.team{grid-template-columns:1fr 1fr}}
+
+/* signup */
+.join{background:var(--accent);color:var(--accent-ink);text-align:center;border-radius:36px;padding:64px 24px}
+.join p{max-width:46ch;margin:14px auto 26px;opacity:.92}
+.join form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.join input{font:inherit;padding:15px 22px;border-radius:999px;border:0;min-width:min(320px,100%);background:var(--bg);color:var(--ink)}
+.join .btn{background:var(--ink);color:var(--bg)}
+#msg{margin-top:16px;font-weight:700;min-height:1.6em}
+
+footer{padding:48px 0 56px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer p{max-width:62ch}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.burger{display:none;background:none;border:1.5px solid var(--ink);color:var(--ink);border-radius:999px;padding:8px 16px;font:600 14px var(--body);cursor:pointer}
+@media(max-width:760px){
+  .burger{display:inline-block}
+  .nav .btn{display:none}
+  .nav.open ul{display:flex;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 24px 16px}
+  .nav.open ul li a{display:block;padding:12px 0;font-size:17px}
+}
+.faq{margin-top:36px;max-width:760px}
+.faq details{border-bottom:1px solid var(--line);padding:18px 0}
+.faq details:first-child{border-top:1px solid var(--line)}
+.faq summary{cursor:pointer;font:600 19px var(--display);list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";font-size:24px;line-height:1;color:var(--accent)}
+.faq details[open] summary::after{content:"–"}
+.faq p{color:var(--muted);margin-top:10px}
+.tube .body span{color:var(--on,#fff)}
+footer a{color:var(--accent);font-weight:700}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">rhode</a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">Menu</button>
+    <ul>
+      <li><a href="#product">Product</a></li>
+      <li><a href="#shades">Shades</a></li>
+      <li><a href="#set">Lip set</a></li>
+      <li><a href="#brand">Our story</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#where">Where we sell</a></li>
+    </ul>
+    <a class="btn" href="#join" style="padding:10px 20px;font-size:14px">Join the next drop</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Peptide Lip Tint</h1>
+      <p class="sub">A tinted lip balm that combines lip care and makeup in one tube. Sheer colour, glossy finish, lips that stay soft.</p>
+      <div class="shade-label">Shade: <b id="shadeName">Ribbon</b></div>
+      <div class="picker" id="picker" role="group" aria-label="Choose a shade"></div>
+      <div class="cta-row">
+        <a class="btn" href="#join">Shop the tint</a>
+        <a class="btn ghost" href="#set">Build your lip set</a>
+      </div>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <div class="tube"><div class="cap"></div><div class="body"><span>peptide lip tint</span></div></div>
+      <div class="tag">10 ml · vegan · cruelty-free</div>
+    </div>
+  </div>
+</section>
+
+<div class="facts">
+  <div class="wrap">
+    <div><b>Lightweight gel</b><span>Non-sticky, glossy and hydrated</span></div>
+    <div><b>10 ml tube</b><span>Minimalist, easy to carry</span></div>
+    <div><b>Sheer tint</b><span>Natural colour for everyday wear</span></div>
+    <div><b>Vegan</b><span>Cruelty-free, eco-friendly packaging</span></div>
+  </div>
+</div>
+
+<section id="product">
+  <div class="wrap">
+    <h2>Care and colour, one step.</h2>
+    <p class="lead">Peptide Lip Tint in Ribbon is a nourishing formula with a hint of tint. It hydrates and replenishes lips while leaving a glossy, high-shine finish.</p>
+    <div class="split">
+      <ul class="spec">
+        <li><b>Texture</b><span>Lightweight gel that is non-sticky and leaves a glossy, hydrated finish.</span></li>
+        <li><b>Size and design</b><span>10 ml tube with a minimalist design, easy to hold and carry.</span></li>
+        <li><b>Colour effect</b><span>Sheer, fresh, natural tint for everyday wear without elaborate makeup.</span></li>
+        <li><b>Sensory experience</b><span>Colours and scents reminiscent of food strengthen the emotional connection.</span></li>
+        <li><b>Philosophy</b><span>“Slow Beauty”: long-term skin health rather than instant results.</span></li>
+      </ul>
+      <div>
+        <h3>What’s inside</h3>
+        <p class="note" style="margin:8px 0 16px">The formula helps keep lips soft and moisturized.</p>
+        <div class="ingr">
+          <div><h3>Peptides</h3><p>The signature of the Rhode lip range.</p></div>
+          <div><h3>Shea butter</h3><p>Soft, moisturized lips.</p></div>
+          <div><h3>Vitamin E</h3><p>Everyday lip comfort.</p></div>
+          <div><h3>Babassu</h3><p>Lasting softness.</p></div>
+        </div>
+        <div class="badges"><span>Vegan</span><span>Cruelty-free</span><span>Eco-friendly packaging</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="shades" class="shades">
+  <div class="wrap">
+    <h2>Shades named after things you’d eat.</h2>
+    <p class="lead">Ribbon, Toast, Raspberry Jelly, Salty Tan. Easy to remember, easy to relate to. Tap a shade to see it on the tube.</p>
+    <div class="shade-grid" id="shadeGrid"></div>
+    <div class="two">
+      <div><h3>Permanent shades</h3><p>Customer favourites that are always available for repeat purchases.</p></div>
+      <div><h3>Limited-edition drops</h3><p>Released seasonally or for special occasions. Once a drop is gone, it’s gone, so early buyers win.</p></div>
+    </div>
+    <p class="note">Swatches on this page are approximations. Each region also gets its own palette and drops, matched to local culture, seasons and holidays.</p>
+  </div>
+</section>
+
+<section id="set">
+  <div class="wrap">
+    <div class="set">
+      <div class="l">
+        <h2>Peptide Lip Treatment</h2>
+        <p>The intensive lip care product that first made Rhode’s name. Softens lips, locks in moisture and creates a plump, full look.</p>
+        <ul><li>Apply as a lip primer before colour</li><li>Or wear it as an overnight lip mask</li></ul>
+        <b style="font:800 34px var(--display)">$18</b>
+      </div>
+      <div>
+        <h2>The complete lip set</h2>
+        <p>Pair the Treatment with the Peptide Lip Tint: care first, colour on top. One routine, two tubes, fewer steps.</p>
+        <p style="margin-bottom:26px">Rhode prices its range between $16 and $30, above drugstore and well below prestige skincare.</p>
+        <a class="btn" href="#join">Get the set</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="brand" style="padding-top:20px">
+  <div class="wrap">
+    <h2>Simple skincare, made with a point of view.</h2>
+    <p class="lead">Rhode’s mission is to make skincare simpler: fewer steps, fewer products, fair prices and outstanding quality. It combines scientific formulation with the “Slow Beauty” philosophy.</p>
+    <div class="timeline">
+      <div><b>2022</b><p>Founded by Hailey Rhode Bieber with co-founder Lauren Ratner.</p></div>
+      <div><b>May 28, 2025</b><p>e.l.f. Beauty acquires Rhode for $1 billion, after Naturium in 2023. Tarang Amin is Chairman and CEO.</p></div>
+      <div><b>Sept 30, 2026</b><p>Sephora Europe launches Rhode across 19 countries and 500-plus doors.</p></div>
+    </div>
+    <p class="quote">“Minimal skincare, natural glow.”</p>
+    <p>Hailey Bieber remains founder, Chief Creative Officer and Head of Innovation, overseeing creative direction, product innovation and marketing, and is Strategic Advisor to both companies. Rhode exceeded $500 million in trailing sales by June 2026.</p>
+  </div>
+</section>
+
+
+
+<section id="where">
+  <div class="wrap">
+    <h2>Direct to you, then everywhere.</h2>
+    <p class="lead">Rhode Peptide Lip Tint is sold mainly through the official website and social media, so the brand controls its image, pricing and your shopping experience. Selected beauty retailers can follow as the market grows.</p>
+    <div class="where">
+      <div><h3>United States</h3><p>Core market, starting with Los Angeles, New York, Miami and Chicago. A third-party fulfillment partner nearby shortens delivery, and the light 10 ml tube is easy to pack.</p></div>
+      <div><h3>Europe</h3><p>The UK, France and Germany, starting with cross-border online sales and later selected beauty retailers. Sephora Europe already carries Rhode in 19 countries.</p></div>
+      <div><h3>Asia</h3><p>Seoul, Tokyo and Singapore, then Vietnam and Southeast Asia. Vietnam channels to explore: Shopee, TikTok Shop and Lazada through local partners.</p></div>
+    </div>
+      </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>Good to know.</h2>
+    <div class="faq">
+      <details><summary>Is it vegan and cruelty-free?</summary><p>Yes. The Peptide Lip Tint is vegan and cruelty-free, in eco-friendly packaging.</p></details>
+      <details><summary>How do I wear it?</summary><p>Wear it alone for a sheer, glossy tint, or apply it over the Peptide Lip Treatment for care first and colour on top.</p></details>
+      <details><summary>What size is the tube?</summary><p>10 ml, minimalist and easy to carry.</p></details>
+      <details><summary>Will it feel sticky?</summary><p>No. It is a lightweight gel that is non-sticky and leaves lips glossy and hydrated.</p></details>
+      <details><summary>Which shades are available?</summary><p>Ribbon, Toast, Raspberry Jelly and Salty Tan, plus seasonal limited editions. Join the waitlist to hear first.</p></details>
+      <details><summary>Where can I buy it?</summary><p>Mainly the official website and social media. We start in the United States, then Europe and Asia.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="join" style="padding-top:20px">
+  <div class="wrap">
+    <div class="join">
+      <h2>Get first access to the next shade drop.</h2>
+      <p>Limited editions sell out. Join the waitlist and we’ll tell you before the drop goes live.</p>
+      <form id="form">
+        <input type="email" id="email" placeholder="Your email" aria-label="Email address" required>
+        <button class="btn" type="submit">Join the waitlist</button>
+      </form>
+      <div id="msg" role="status"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Rhode is a skincare brand founded by Hailey Rhode Bieber and Lauren Ratner, owned by e.l.f. Beauty. This page is a business-project concept.</p>
+    <p><a href="business-plan.html">Business plan and market research →</a></p>
+  </div>
+</footer>
+
+<script>
+var shades=[
+  {n:"Ribbon",c:"#C4566B",d:"Glossy, high-shine finish."},
+  {n:"Toast",c:"#B9805F",d:"Warm, everyday tint."},
+  {n:"Raspberry Jelly",c:"#A8264F",d:"Fresh berry colour."},
+  {n:"Salty Tan",c:"#C79A7E",d:"Soft, natural glow."}
+];
+var root=document.documentElement,nameEl=document.getElementById("shadeName"),picker=document.getElementById("picker"),grid=document.getElementById("shadeGrid");
+function lum(h){var r=[1,3,5].map(function(k){var v=parseInt(h.substr(k,2),16)/255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*r[0]+.7152*r[1]+.0722*r[2]}
+function onC(h){return lum(h)>.22?"#2B1B24":"#FFFFFF"}
+function pick(i){
+  root.style.setProperty("--on",onC(shades[i].c));
+  root.style.setProperty("--shade",shades[i].c);
+  nameEl.textContent=shades[i].n;
+  var b=picker.children;
+  for(var k=0;k<b.length;k++)b[k].setAttribute("aria-pressed",k===i?"true":"false");
+}
+shades.forEach(function(s,i){
+  var b=document.createElement("button");
+  b.style.setProperty("--c",s.c);b.setAttribute("aria-label",s.n);b.title=s.n;
+  b.onclick=function(){pick(i)};picker.appendChild(b);
+  var c=document.createElement("button");
+  c.className="shade-card";c.style.setProperty("--c",s.c);c.style.color=onC(s.c);
+  c.innerHTML="<strong>"+s.n+"</strong><small>"+s.d+"</small>";
+  c.onclick=function(){pick(i);window.scrollTo({top:0,behavior:"smooth"})};
+  grid.appendChild(c);
+});
+pick(0);
+var nav=document.querySelector(".nav"),bg=document.getElementById("burger");
+bg.onclick=function(){var o=nav.classList.toggle("open");bg.setAttribute("aria-expanded",o)};
+nav.querySelectorAll("ul a").forEach(function(a){a.onclick=function(){nav.classList.remove("open");bg.setAttribute("aria-expanded","false")}});
+document.getElementById("form").addEventListener("submit",function(e){
+  e.preventDefault();
+  document.getElementById("msg").textContent="You’re on the list. Watch your inbox for the next drop.";
+  this.reset();
+});
+</script>
+</body>
+</html>

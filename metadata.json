@@ -1,0 +1,6 @@
+{
+  "name": "Rhode Peptide Lip Tint",
+  "description": "Interactive product launch page, shade switcher, editable layered SVG studio, and waitlist for Rhode Peptide Lip Tint.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

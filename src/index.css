@@ -1,0 +1,88 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #FAF7F2;
+  --surface: #FFFFFF;
+  --ink: #2E2622;
+  --muted: #72645B;
+  --line: #E5DDD5;
+  --accent: #7D6355;
+  --accent-ink: #FFFFFF;
+  --soft: #EFE8E0;
+  --shade: #D8A2B8;
+  --shade-on: #2E2622;
+  --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --body: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+}
+
+.dark {
+  --bg: #1C1815;
+  --surface: #26201C;
+  --ink: #F5EFE8;
+  --muted: #BCAE9F;
+  --line: #3D342E;
+  --accent: #C9B2A2;
+  --accent-ink: #1C1815;
+  --soft: #312924;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--display);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.font-body {
+  font-family: var(--body);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Interactive Peptide Lip Tint Tube */
+.tube-rise {
+  animation: tubeRise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes tubeRise {
+  from {
+    opacity: 0;
+    transform: translateY(32px) rotate(14deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(14deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tube-rise {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,301 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isOwner(userId) {
+      return isVerified() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isVerified() && (
+        request.auth.token.email == 'mybdt25@uef.edu.vn' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidShade(value) {
+      return value is string && value in ['Ribbon', 'Toast', 'Raspberry Jelly', 'Salty Tan'];
+    }
+
+    function isValidInterest(value) {
+      return value is string && value in ['tint', 'set', 'limited_drop'];
+    }
+
+    function isValidProductType(value) {
+      return value is string && value in ['single_tint', 'tint_set', 'lip_treatment'];
+    }
+
+    function isValidEmail(value) {
+      return value is string &&
+        value.size() >= 5 &&
+        value.size() <= 180 &&
+        value.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$');
+    }
+
+    function isValidHex(value) {
+      return value is string &&
+        value.size() == 7 &&
+        value.matches('^#[0-9A-Fa-f]{6}$');
+    }
+
+    function isValidLayerOrder(order) {
+      return order is list &&
+        order.size() == 4 &&
+        order[0] is string &&
+        order.hasOnly(['background', 'glow', 'tube', 'copy']);
+    }
+
+    // Validation Blueprint: WaitlistEntry
+    function isValidWaitlistEntry(data) {
+      return isValidEmail(data.email) &&
+        isValidShade(data.shade) &&
+        isValidInterest(data.interest) &&
+        data.ownerId is string &&
+        data.ownerId.size() >= 1 &&
+        data.ownerId.size() <= 128 &&
+        data.ownerId.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // Validation Blueprint: UserProfile
+    function isValidUserProfile(data) {
+      return data.ownerId is string &&
+        data.ownerId.size() >= 1 &&
+        data.ownerId.size() <= 128 &&
+        data.ownerId.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.displayName is string &&
+        data.displayName.size() <= 100 &&
+        isValidShade(data.preferredShade) &&
+        data.updatedAt is timestamp;
+    }
+
+    // Validation Blueprint: LayeredDesign
+    function isValidLayeredDesign(data) {
+      return data.ownerId is string &&
+        data.ownerId.size() >= 1 &&
+        data.ownerId.size() <= 128 &&
+        data.ownerId.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.title is string &&
+        data.title.size() >= 1 &&
+        data.title.size() <= 80 &&
+        isValidShade(data.shade) &&
+        data.headline is string &&
+        data.headline.size() >= 1 &&
+        data.headline.size() <= 60 &&
+        data.subline is string &&
+        data.subline.size() <= 100 &&
+        data.tagText is string &&
+        data.tagText.size() <= 40 &&
+        isValidHex(data.accentColor) &&
+        isValidHex(data.backgroundColor) &&
+        isValidHex(data.textColor) &&
+        isValidLayerOrder(data.layerOrder) &&
+        data.showBackground is bool &&
+        data.showGlow is bool &&
+        data.showTube is bool &&
+        data.showCopy is bool &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // Validation Blueprint: ProductReview (zero PII)
+    function isValidProductReview(data) {
+      return data.ownerId is string &&
+        data.ownerId.size() >= 1 &&
+        data.ownerId.size() <= 128 &&
+        data.ownerId.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.authorName is string &&
+        data.authorName.size() >= 1 &&
+        data.authorName.size() <= 60 &&
+        isValidShade(data.shade) &&
+        isValidProductType(data.productType) &&
+        data.rating is int &&
+        data.rating >= 1 &&
+        data.rating <= 5 &&
+        data.title is string &&
+        data.title.size() >= 2 &&
+        data.title.size() <= 80 &&
+        data.comment is string &&
+        data.comment.size() >= 5 &&
+        data.comment.size() <= 600 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // Admin marker collection (read-only from client)
+    match /admins/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+      allow create, update, delete: if false;
+    }
+
+    // Waitlist entries (PII isolated to owner UID or verified admin)
+    match /waitlist/{entryId} {
+      allow get: if isValidId(entryId) && (isOwner(entryId) || isAdmin());
+      allow list: if isAdmin() || (isVerified() && resource.data.ownerId == request.auth.uid);
+
+      allow create: if isValidId(entryId) &&
+        isOwner(entryId) &&
+        isValidWaitlistEntry(incoming()) &&
+        incoming().keys().hasAll(['email', 'shade', 'interest', 'ownerId', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['email', 'shade', 'interest', 'ownerId', 'createdAt', 'updatedAt']) &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isValidId(entryId) &&
+        isValidWaitlistEntry(incoming()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          (
+            isOwner(entryId) &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['email', 'shade', 'interest', 'updatedAt'])
+          ) ||
+          (
+            isAdmin() &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['email', 'shade', 'interest', 'updatedAt'])
+          )
+        );
+
+      allow delete: if isValidId(entryId) && (isOwner(entryId) || isAdmin());
+    }
+
+    // Public customer product reviews (no PII stored; rating 1..5 enforced on write)
+    match /reviews/{reviewId} {
+      allow get: if isValidId(reviewId);
+      allow list: if true;
+
+      allow create: if isValidId(reviewId) &&
+        isVerified() &&
+        isValidProductReview(incoming()) &&
+        incoming().keys().hasAll([
+          'ownerId', 'authorName', 'shade', 'productType', 'rating',
+          'title', 'comment', 'createdAt', 'updatedAt'
+        ]) &&
+        incoming().keys().hasOnly([
+          'ownerId', 'authorName', 'shade', 'productType', 'rating',
+          'title', 'comment', 'createdAt', 'updatedAt'
+        ]) &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isValidId(reviewId) &&
+        isValidProductReview(incoming()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          (
+            isOwner(existing().ownerId) &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'authorName', 'shade', 'productType', 'rating', 'title', 'comment', 'updatedAt'
+            ])
+          ) ||
+          (
+            isAdmin() &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'authorName', 'shade', 'productType', 'rating', 'title', 'comment', 'updatedAt'
+            ])
+          )
+        );
+
+      allow delete: if isValidId(reviewId) && (isOwner(existing().ownerId) || isAdmin());
+    }
+
+    // User profile (private PII/preferences)
+    match /users/{userId}/profile/{docId} {
+      allow get: if isValidId(userId) && isValidId(docId) && docId == 'info' && (isOwner(userId) || isAdmin());
+      allow list: if false;
+
+      allow create: if isValidId(userId) &&
+        isValidId(docId) &&
+        docId == 'info' &&
+        isOwner(userId) &&
+        isValidUserProfile(incoming()) &&
+        incoming().keys().hasAll(['ownerId', 'displayName', 'preferredShade', 'updatedAt']) &&
+        incoming().keys().hasOnly(['ownerId', 'displayName', 'preferredShade', 'updatedAt']) &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isValidId(userId) &&
+        isValidId(docId) &&
+        docId == 'info' &&
+        isValidUserProfile(incoming()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().updatedAt == request.time &&
+        isOwner(userId) &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'preferredShade', 'updatedAt']);
+
+      allow delete: if isValidId(userId) && isValidId(docId) && docId == 'info' && isOwner(userId);
+    }
+
+    // Editable layered SVG designs (private per user)
+    match /users/{userId}/designs/{designId} {
+      allow get: if isValidId(userId) && isValidId(designId) && (isOwner(userId) || isAdmin());
+      allow list: if isValidId(userId) && (isOwner(userId) || isAdmin());
+
+      allow create: if isValidId(userId) &&
+        isValidId(designId) &&
+        isOwner(userId) &&
+        isValidLayeredDesign(incoming()) &&
+        incoming().keys().hasAll([
+          'ownerId', 'title', 'shade', 'headline', 'subline', 'tagText',
+          'accentColor', 'backgroundColor', 'textColor', 'layerOrder',
+          'showBackground', 'showGlow', 'showTube', 'showCopy', 'createdAt', 'updatedAt'
+        ]) &&
+        incoming().keys().hasOnly([
+          'ownerId', 'title', 'shade', 'headline', 'subline', 'tagText',
+          'accentColor', 'backgroundColor', 'textColor', 'layerOrder',
+          'showBackground', 'showGlow', 'showTube', 'showCopy', 'createdAt', 'updatedAt'
+        ]) &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isValidId(userId) &&
+        isValidId(designId) &&
+        isValidLayeredDesign(incoming()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        isOwner(userId) &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'shade', 'headline', 'subline', 'tagText',
+          'accentColor', 'backgroundColor', 'textColor', 'layerOrder',
+          'showBackground', 'showGlow', 'showTube', 'showCopy', 'updatedAt'
+        ]);
+
+      allow delete: if isValidId(userId) && isValidId(designId) && (isOwner(userId) || isAdmin());
+    }
+  }
+}

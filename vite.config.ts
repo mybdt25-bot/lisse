@@ -4,11 +4,15 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
-export default defineConfig(() => {
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, '.', '');
   return {
-    base: '/lisse/ ,
-    plugins: [
-      react(),
+    base: '/lisse/' ,
+  server: {
+    port: 3000, 
+    host: '0.0.0.0', 
+  },
+    plugins: [react(),
       tailwindcss(),
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
@@ -33,6 +37,9 @@ export default defineConfig(() => {
     // with HMR disabled cannot split React across mismatched .vite/deps hashes.
     optimizeDeps: {
       include: ['react', 'react-dom', 'react-dom/client', 'lucide-react'],
+    define: {
+      'process,env.API_KEY': JSON.stringify(env.GEMINI_API_KEY),
+      'process. env, GEMINI_API_KEY': ISON.stringify(en.GEMINI_APT-KEY)
     },
     resolve: {
       dedupe: ['react', 'react-dom'],
